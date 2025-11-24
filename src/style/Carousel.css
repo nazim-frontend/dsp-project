@@ -1,0 +1,136 @@
+.carousel {
+  list-style-type: none;
+
+  container-type: size;
+  inline-size: 100cqi;
+  block-size: min(60svh, 720px);
+
+  display: grid;
+  grid-auto-flow: column;
+
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+
+  gap: 1rem;
+  padding-inline: 1rem;
+  scroll-padding-inline: 1rem;
+  padding-block: 30px 60px;
+  margin-block-end: 7px;
+  position: relative;
+}
+.carousel::before,
+.carousel::after {
+  content: "";
+  display: block;
+}
+.carousel::before {
+  order: 0;
+  inline-size: 25cqi;
+}
+.carousel .item{
+  max-width: 200px;
+  border-radius:30px;
+}
+.carousel::after {
+  order: 11;
+  inline-size: 90cqi;
+}
+
+.carousel::scroll-button(*) {
+  z-index: 20;
+  background: oklch(from var(--surface-1) l c h / 50%);
+  backdrop-filter: blur(10px);
+}
+
+/* --- Slides --- */
+.carousel .carousel__slide {
+  scroll-snap-align: start;
+  padding-inline-start: var(--size-2);
+}
+
+.carousel .carousel__slide:nth-child(1) {
+  order: 10;
+  z-index: 1;
+}
+
+.carousel .carousel__slide:nth-child(2) {
+  order: 9;
+  z-index: 2;
+}
+
+.carousel .carousel__slide:nth-child(3) {
+  order: 8;
+  z-index: 3;
+}
+
+.carousel .carousel__slide:nth-child(4) {
+  order: 7;
+  z-index: 4;
+}
+
+.carousel .carousel__slide:nth-child(5) {
+  order: 6;
+  z-index: 5;
+}
+
+.carousel .carousel__slide:nth-child(6) {
+  order: 5;
+  z-index: 6;
+}
+
+.carousel .carousel__slide:nth-child(7) {
+  order: 4;
+  z-index: 7;
+}
+
+.carousel .carousel__slide:nth-child(8) {
+  order: 3;
+  z-index: 8;
+}
+
+.carousel .carousel__slide:nth-child(9) {
+  order: 2;
+  z-index: 9;
+}
+
+/* --- Figure Animation --- */
+.carousel figure {
+  flex-shrink: 0;
+  block-size: 100cqb;
+  aspect-ratio: 9/16;
+  background: light-dark(#ccc, #444);
+  box-shadow: var(--shadow-5);
+  border-radius: 20px;
+  overflow: clip;
+  display: flex;
+}
+
+/* supports + media un-nested */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .carousel figure {
+      animation: slide-in linear both;
+      animation-timeline: view(x);
+      animation-range: cover -75cqi contain 20cqi;
+    }
+  }
+}
+
+/* container query */
+@container (width < 480px) {
+  .carousel figure {
+    block-size: 50cqb;
+  }
+}
+
+.carousel figure > img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* Section styles */
+section {
+  place-items: center;
+}
